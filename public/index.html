@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sky Music</title>
+  <meta name="description" content="Sky Music: پخش و دانلود آهنگ | Listen and download music">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="bar">
+        <span class="brand" dir="ltr">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          Sky Music
+        </span>
+        <div class="bar-actions">
+          <button id="langBtn" class="chip" type="button" data-i18n-aria="aria_lang">EN</button>
+          <button id="adminBtn" class="chip" type="button">ورود مدیر</button>
+        </div>
+      </nav>
+
+      <h1 data-i18n="heroTitle">آهنگ‌ها را بشنوید و دانلود کنید</h1>
+      <p class="lead" data-i18n="heroLead">روی هر آهنگ بزنید تا پخش شود و هرکدام را خواستید دانلود کنید.</p>
+
+      <div class="search">
+        <label class="sr" for="q" data-i18n="searchLabel">جستجو</label>
+        <input id="q" type="search" data-i18n-placeholder="search" placeholder="جستجوی نام آهنگ یا خواننده">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="loginForm" class="panel" hidden>
+      <label for="password" data-i18n="password">رمز مدیر</label>
+      <div class="row">
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit" data-i18n="loginBtn">ورود</button>
+      </div>
+      <p id="loginMsg" class="msg" role="status"></p>
+    </form>
+
+    <section id="uploadPanel" class="panel" hidden>
+      <h2 data-i18n="uploadTitle">آپلود آهنگ جدید</h2>
+      <form id="uploadForm">
+        <label class="drop" id="drop" for="file">
+          <span id="dropText">فایل را اینجا رها کنید یا برای انتخاب بزنید</span>
+          <input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden>
+        </label>
+        <div class="fields">
+          <div>
+            <label for="title" data-i18n="titleLabel">نام آهنگ</label>
+            <input id="title" type="text" maxlength="120">
+          </div>
+          <div>
+            <label for="artist" data-i18n="artistLabel">خواننده</label>
+            <input id="artist" type="text" maxlength="120">
+          </div>
+        </div>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <div class="row">
+          <button id="uploadBtn" class="btn" type="submit" data-i18n="uploadBtn">آپلود</button>
+          <p id="uploadMsg" class="msg" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <div class="list-head">
+        <h2 data-i18n="allSongs">همه‌ی آهنگ‌ها</h2>
+        <span id="count" class="count"></span>
+      </div>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+  </main>
+
+  <div id="player" class="player" hidden>
+    <div class="player-card">
+      <div class="now">
+        <strong id="nowTitle"></strong>
+        <span id="nowArtist"></span>
+      </div>
+      <div class="controls">
+        <button id="prev" class="ctl" type="button" data-i18n-aria="aria_prev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6v12L9.5 12z"/></svg>
+        </button>
+        <button id="toggle" class="ctl main" type="button" data-playing="false">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button id="next" class="ctl" type="button" data-i18n-aria="aria_next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6v12l10.5-6z"/></svg>
+        </button>
+      </div>
+      <div class="seek" dir="ltr">
+        <span id="cur">00:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" data-i18n-aria="aria_seek">
+        <span id="dur">00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
