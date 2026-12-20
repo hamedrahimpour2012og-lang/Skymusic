@@ -1,0 +1,14 @@
+{
+  "name": "sky-music",
+  "version": "1.0.0",
+  "description": "سایت ساده‌ی پخش و دانلود آهنگ با آپلود مخصوص مدیر",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "private": true
+}
